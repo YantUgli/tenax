@@ -55,7 +55,7 @@ export function Hero() {
         <HeroStat
           value={`${h.retrieval_hit_rate}%`}
           label="Retrieval hit rate"
-          sub={`LongMemEval oracle, ${benchmark.accuracy.reader_upgrade.n} questions — the evidence was in context every time.`}
+          sub={`LongMemEval-S, ${benchmark.accuracy.reader_upgrade.n} questions — the evidence was in context every time.`}
         />
         <HeroStat
           value={`${h.temporal_before}% → ${h.temporal_after}%`}

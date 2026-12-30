@@ -122,8 +122,8 @@ export function Benchmark() {
         </table>
       </div>
       <Provenance>
-        <code>baseline_oracle.summary.json</code> ·{" "}
-        <code>qwen37plus_sample50.summary.json</code> · LongMemEval oracle set, budget{" "}
+        <code>baseline_oracle.summary.json</code> (LongMemEval oracle) ·{" "}
+        <code>qwen37plus_sample50.summary.json</code> (LongMemEval-S) · budget{" "}
         {benchmark.headline.token_budget} tokens
       </Provenance>
 

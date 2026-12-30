@@ -8,7 +8,7 @@
   },
   "headline": {
     "retrieval_hit_rate": 100.0,
-    "temporal_before": 15.4,
+    "temporal_before": 30.8,
     "temporal_after": 76.9,
     "avg_tokens_per_query": 1187,
     "token_budget": 1200
@@ -146,7 +146,7 @@
     {
       "artifact": "benchmark/results/qwen37plus_sample50.summary.json",
       "command": "benchmark.longmemeval",
-      "what": "qwen3.7-plus reader, LongMemEval oracle, n=50"
+      "what": "qwen3.7-plus reader, LongMemEval-S, n=50"
     },
     {
       "artifact": "benchmark/results/temporal_tier1A.summary.json",

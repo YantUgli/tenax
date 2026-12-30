@@ -18,7 +18,7 @@ OUT = ROOT / "web" / "data" / "benchmark.json"
 # a claim back to the file and command that produced it.
 SOURCES = {
     "baseline_oracle": ("benchmark.longmemeval", "qwen-turbo reader, LongMemEval oracle, n=50"),
-    "qwen37plus_sample50": ("benchmark.longmemeval", "qwen3.7-plus reader, LongMemEval oracle, n=50"),
+    "qwen37plus_sample50": ("benchmark.longmemeval", "qwen3.7-plus reader, LongMemEval-S, n=50"),
     "temporal_tier1A": ("benchmark.longmemeval", "temporal-reasoning subset after event_time validity, n=13"),
     "regression_nontemporal": ("benchmark.longmemeval", "non-temporal control set after the temporal change, n=12"),
     "hybrid_vs_naive": ("benchmark.run", "hybrid vs recency-only on a 30-distractor haystack"),
@@ -70,7 +70,8 @@ def main() -> None:
         },
         "headline": {
             "retrieval_hit_rate": pct(plus["retrieval_hit_rate"]),
-            "temporal_before": pct(base["per_category"]["temporal-reasoning"]["accuracy"]),
+            # Same 13 questions, dataset and reader as temporal_tier1A; the oracle baseline shares only one.
+            "temporal_before": pct(temporal_cat["accuracy"]),
             "temporal_after": pct(temporal["overall_accuracy"]),
             "avg_tokens_per_query": round(plus["avg_tokens_per_query"]),
             "token_budget": plus["config"]["budget"],

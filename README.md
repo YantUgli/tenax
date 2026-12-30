@@ -198,13 +198,13 @@ Tools exposed: `remember`, `recall`, `forget`, `reflect`, `list_memories`.
 
 ## Benchmark — measured, not claimed
 
-All numbers measured 7 Jul 2026 on the free tier (qwen-turbo + text-embedding-v4);
+Measured 7 Jul 2026 on the free tier (qwen-turbo + text-embedding-v4) unless noted;
 raw records in [benchmark/results/](benchmark/results/), write-ups in [docs/](docs/).
 
 | What | Result |
 |---|---|
 | Hybrid recall vs recency-only, 30-distractor haystack (`benchmark/run.py`) | **6/6 vs 0/6** at the same 400-token budget |
-| LongMemEval retrieval hit-rate (`benchmark/longmemeval.py`) | **87.5%** (`_s` sample); evidence hit **100%** on the oracle set |
+| LongMemEval retrieval hit-rate (`benchmark/longmemeval.py`) | **100%** on LongMemEval-S (50 questions, ~50 sessions each, 1200-token budget; 16–17 Jul 2026, qwen3.7-plus). Every needed session was in context for 48/50. An earlier 16-question probe capped at 15 sessions scored 87.5% |
 | Knowledge update / belief revision (`benchmark/update.py`) | **6/6 updates applied**, stale beliefs out of context, **0 wrong-supersedes** (traps survived) |
 | Staleness resilience, 3 forget/reflect cycles (`benchmark/staleness.py`) | Actively-used facts survive **6/6 every cycle**, near-dups merge, **0 wrong-merges** |
 | Abstention | Refuses to answer when the fact was never stored |
